@@ -37,6 +37,8 @@ class BPlusTree : public Index {
   auto End() -> Iterator;
 
  private:
+  void InsertIntoParent(page_id_t old_page_id, const KeyType &key, page_id_t new_page_id);
+
   BufferPoolManager *bpm_;
   KeyComparator comparator_;
   page_id_t root_page_id_{INVALID_PAGE_ID};
